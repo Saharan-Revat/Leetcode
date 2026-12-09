@@ -8,17 +8,16 @@ class Solution:
             adj[b].append((a,dist))
 
         def dfs(i):
-            nonlocal res
             if i in vis:
                 return 
             vis.add(i)
             for nxt, dist in adj[i]:
-                if dist < res:
-                    res = dist
+                if dist < self.res:
+                    self.res = dist
                 dfs(nxt)
         
-        res = float('inf')
+        self.res = float('inf')
         vis = set()
         dfs(1)
 
-        return res
+        return self.res
